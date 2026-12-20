@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* Reads the bundle `registry-lab export` writes (format `registry-lab/1`): genesis
+  hashes, genesis block numbers and Bitcoin network names become identity checks.
+  A bundle in another format is refused instead of half-read.
+* Built-in Bitcoin-family chains also check `getblockchaininfo().chain`.
+
 ## 0.1.0 (2026-12-20)
 
 First release, pulled out of chainlab's `endpoints.py` and rebuilt as a component.
