@@ -581,3 +581,18 @@ def test_batch_answers_that_are_not_whole_move_on(bad: Any) -> None:
     assert mesh.provenance()["attempts"][0]["ok"] is False
     with pytest.raises(AllEndpointsFailed):
         Mesh("anvil", [Partial(nodes[0], bad)]).batch([("eth_chainId", []), ("eth_blockNumber", [])])
+
+
+def test_a_bitcoin_chain_name_check_from_a_registry_quarantines_the_wrong_network() -> None:
+    from rpcmesh.chains import BITCOIN_GENESIS, IdentityCheck
+
+    chain = ChainInfo(
+        "bitcoin-regtest",
+        "bitcoin",
+        checks=(
+            IdentityCheck("getblockhash", (0,), BITCOIN_GENESIS["bitcoin-regtest"]),
+            IdentityCheck("getblockchaininfo", (), "regtest", "chain"),
+        ),
+    )
+    mesh = Mesh(chain, [FakeNode("bitcoin", name="ok"), FakeNode("bitcoin", "wrong-chain", name="t3")])
+    assert [s["state"] for s in mesh.status()] == ["healthy", "quarantined"]

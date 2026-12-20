@@ -234,3 +234,37 @@ def test_overlay_replaces_by_key() -> None:
 def test_quantities_compare_by_value_whatever_the_padding() -> None:
     check = IdentityCheck("eth_chainId", (), "0x1")
     assert check.matches("0x01") and check.matches("0x1") and not check.matches("0x2")
+
+
+class _Check:
+    """registry-lab's IdentityCheck is an object with attributes, not a mapping."""
+
+    def __init__(
+        self, method: str, params: tuple[object, ...], expect: object, field: str | None, what: str
+    ) -> None:
+        self.method, self.params, self.expect, self.field, self.what = method, params, expect, field, what
+
+
+def test_registry_lab_check_objects_including_a_field_of_a_result_object() -> None:
+    regtest = SimpleNamespace(
+        key="bitcoin-regtest",
+        family="bitcoin",
+        chain_id=None,
+        genesis_hash=BITCOIN_GENESIS["bitcoin-regtest"],
+        aliases=("regtest",),
+        identity_checks=lambda: (
+            _Check("getblockhash", (0,), BITCOIN_GENESIS["bitcoin-regtest"], None, "genesis block"),
+            _Check("getblockchaininfo", (), "regtest", "chain", "chain name"),
+        ),
+    )
+
+    class Reg:
+        def chain(self, key: str) -> object:
+            if key not in ("bitcoin-regtest", "regtest"):
+                raise KeyError(f"unknown chain {key!r}; known: bitcoin-regtest")
+            return regtest
+
+    chain = from_registry(Reg()).get("regtest")
+    first, second = chain.identity_checks()
+    assert first.matches(BITCOIN_GENESIS["bitcoin-regtest"])
+    assert second.matches({"chain": "regtest", "blocks": 5}) and not second.matches({"chain": "main"})

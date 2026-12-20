@@ -45,10 +45,10 @@ refused hosts is enforced in code before a socket opens.
 | **Health checks** | right chain (chain ID or genesis hash), height and lag, a circuit breaker with doubling cooldowns |
 | **Quorum** | a strict majority of in-sync nodes, `"latest"` pinned to one block, liars quarantined after repeat offences |
 | **Safe send** | a signed transaction goes to one node and is never re-sent after an ambiguous failure |
-| **Chains** | Bitcoin family, EVM, Solana: 20 built in, more from a registry file or [registry-lab](https://github.com/simomistralii/registry-lab) |
+| **Chains** | Bitcoin family, EVM, Solana: 24 built in, more from a registry file or [registry-lab](https://github.com/simomistralii/registry-lab) |
 | **Gives you** | a Python API, a CLI where every command takes `--json`, and a local JSON-RPC endpoint per chain |
 | **Depends on** | nothing at runtime: the standard library only |
-| **Tested by** | 258 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
+| **Tested by** | 260 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
 
 ## Quick start
 
@@ -225,6 +225,7 @@ are recomputed from their published block headers by a test.
 | `anvil` | evm | `eth_chainId` = `31337` |
 | `arbitrum` | evm | `eth_chainId` = `42161` |
 | `avalanche` | evm | `eth_chainId` = `43114` |
+| `avalanche-fuji` | evm | `eth_chainId` = `43113` |
 | `base` | evm | `eth_chainId` = `8453` |
 | `bitcoin` | bitcoin | `getblockhash` = `000000000019d668…ce26f` |
 | `bitcoin-regtest` | bitcoin | `getblockhash` = `0f9188f13cb7b2c7…e2206` |
@@ -232,12 +233,15 @@ are recomputed from their published block headers by a test.
 | `bitcoin-testnet3` | bitcoin | `getblockhash` = `000000000933ea01…f4943` |
 | `bitcoin-testnet4` | bitcoin | `getblockhash` = `00000000da84f2ba…bf043` |
 | `bnb` | evm | `eth_chainId` = `56` |
+| `bnb-testnet` | evm | `eth_chainId` = `97` |
 | `dogecoin` | bitcoin | `getblockhash` = `1a91e3dace36e2be…55691` |
 | `ethereum` | evm | `eth_chainId` = `1` |
 | `holesky` | evm | `eth_chainId` = `17000` |
+| `hoodi` | evm | `eth_chainId` = `560048` |
 | `litecoin` | bitcoin | `getblockhash` = `12a765e31ffd4059…4bfe2` |
 | `optimism` | evm | `eth_chainId` = `10` |
 | `polygon` | evm | `eth_chainId` = `137` |
+| `polygon-amoy` | evm | `eth_chainId` = `80002` |
 | `sepolia` | evm | `eth_chainId` = `11155111` |
 | `solana` | solana | `getGenesisHash` = `5eykt4UsFv8P8NJd…w2N9d` |
 | `solana-devnet` | solana | `getGenesisHash` = `EtWTRABZaYq6iMfe…krZBG` |

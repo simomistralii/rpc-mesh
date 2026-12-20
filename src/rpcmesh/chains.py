@@ -214,6 +214,10 @@ def builtin_chains() -> list[ChainInfo]:
         _evm("avalanche", "Avalanche C-Chain", 43114, "mainnet", "avax"),
         _evm("sepolia", "Ethereum Sepolia", 11155111, "testnet"),
         _evm("holesky", "Ethereum Holesky", 17000, "testnet"),
+        _evm("hoodi", "Ethereum Hoodi", 560048, "testnet"),
+        _evm("bnb-testnet", "BNB Smart Chain testnet", 97, "testnet", "bsc-testnet"),
+        _evm("polygon-amoy", "Polygon Amoy", 80002, "testnet", "amoy"),
+        _evm("avalanche-fuji", "Avalanche Fuji", 43113, "testnet", "fuji"),
         _evm("anvil", "Local devnet (anvil, hardhat)", 31337, "devnet", "hardhat"),
     ]
     btc_names = {
