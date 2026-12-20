@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.1.0 (2026-12-20)
+
+First release, pulled out of chainlab's `endpoints.py` and rebuilt as a component.
+
+* `Mesh`: fallback with provenance, `priority` / `round_robin` / `fastest` rotation,
+  identity checks (EVM chain ID, Bitcoin-family and Solana genesis hashes),
+  circuit breaker with doubling cooldowns, lag detection, `batch`.
+* `Mesh.quorum`: strict majority of in-sync nodes, `"latest"` pinned to one block
+  on EVM, one shared deadline, liars quarantined after repeat disagreements.
+* `Mesh.send`: one node, never re-sent after an ambiguous failure.
+* 20 built-in chains; a registry adapter for registry-lab and JSON bundles.
+* CLI: `chains`, `status`, `call`, `quorum`, `serve`.
+* `rpc-mesh serve`: a local JSON-RPC endpoint per chain with `/health`.
+* Fake misbehaving nodes (`tools/fakenode.py`) and figures drawn from the code.

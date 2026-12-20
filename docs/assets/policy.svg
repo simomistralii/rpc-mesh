@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="The endpoint policy: each verdict is check_endpoint run on that URL">
+<title>The endpoint policy: each verdict is check_endpoint run on that URL</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a14"/><stop offset="1" stop-color="#0e1730"/></linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#15213b" stroke-width="1"/></pattern>
+<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+@keyframes dash{to{stroke-dashoffset:-56}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes ring{0%{r:6;opacity:.9}100%{r:17;opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.wire{stroke-dasharray:8 20;animation:dash 1.8s linear infinite}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+.ring{animation:ring 2.2s ease-out infinite}
+.rise{opacity:0;animation:rise .6s ease-out forwards}
+.blink{animation:blink 1.4s steps(2) infinite}
+@media (prefers-reduced-motion: reduce){.wire,.pulse,.ring,.blink{animation:none}.rise{animation:none;opacity:1}}
+</style>
+<rect width="1200" height="440" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="440" rx="18" fill="url(#grid)" opacity=".55"/>
+<text x="48" y="52" font-size="11" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">ENDPOINT POLICY · check_endpoint(), before any socket opens</text>
+<text x="48" y="80" font-size="14" fill="#97a3c2" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">54 hosted RPC providers and explorers refused by name, even with allow_nonlocal.</text>
+<g class="rise" style="animation-delay:0.00s">
+<text x="48" y="120" font-size="16" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">✓</text>
+<text x="72" y="120" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">http://127.0.0.1:8545</text>
+<text x="560" y="120" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"></text>
+<text x="720" y="120" font-size="12.5" fill="#34d399" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">allowed</text>
+</g>
+<g class="rise" style="animation-delay:0.15s">
+<text x="48" y="150" font-size="16" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">✓</text>
+<text x="72" y="150" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">http://localhost:8332</text>
+<text x="560" y="150" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"></text>
+<text x="720" y="150" font-size="12.5" fill="#34d399" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">allowed</text>
+</g>
+<g class="rise" style="animation-delay:0.30s">
+<text x="48" y="180" font-size="16" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">✓</text>
+<text x="72" y="180" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">https://[::1]:8899</text>
+<text x="560" y="180" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"></text>
+<text x="720" y="180" font-size="12.5" fill="#34d399" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">allowed</text>
+</g>
+<g class="rise" style="animation-delay:0.45s">
+<text x="48" y="210" font-size="16" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">×</text>
+<text x="72" y="210" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">http://192.168.1.20:8545</text>
+<text x="560" y="210" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"></text>
+<text x="720" y="210" font-size="12.5" fill="#fb7185" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">not this machine</text>
+</g>
+<g class="rise" style="animation-delay:0.60s">
+<text x="48" y="240" font-size="16" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">✓</text>
+<text x="72" y="240" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">http://192.168.1.20:8545</text>
+<text x="560" y="240" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">allow_nonlocal</text>
+<text x="720" y="240" font-size="12.5" fill="#34d399" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">allowed</text>
+</g>
+<g class="rise" style="animation-delay:0.75s">
+<text x="48" y="270" font-size="16" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">×</text>
+<text x="72" y="270" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">https://mainnet.infura.io/v3/KEY</text>
+<text x="560" y="270" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">allow_nonlocal</text>
+<text x="720" y="270" font-size="12.5" fill="#fb7185" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hosted API, refused by name</text>
+</g>
+<g class="rise" style="animation-delay:0.90s">
+<text x="48" y="300" font-size="16" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">×</text>
+<text x="72" y="300" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">https://eth-mainnet.g.alchemy.com/v2/KEY</text>
+<text x="560" y="300" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">allow_nonlocal</text>
+<text x="720" y="300" font-size="12.5" fill="#fb7185" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hosted API, refused by name</text>
+</g>
+<g class="rise" style="animation-delay:1.05s">
+<text x="48" y="330" font-size="16" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">×</text>
+<text x="72" y="330" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">https://api.mainnet-beta.solana.com</text>
+<text x="560" y="330" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">allow_nonlocal</text>
+<text x="720" y="330" font-size="12.5" fill="#fb7185" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hosted API, refused by name</text>
+</g>
+<g class="rise" style="animation-delay:1.20s">
+<text x="48" y="360" font-size="16" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">×</text>
+<text x="72" y="360" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">https://rpc.ankr.com/eth</text>
+<text x="560" y="360" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">allow_nonlocal</text>
+<text x="720" y="360" font-size="12.5" fill="#fb7185" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hosted API, refused by name</text>
+</g>
+<g class="rise" style="animation-delay:1.35s">
+<text x="48" y="390" font-size="16" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700">×</text>
+<text x="72" y="390" font-size="13" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ws://127.0.0.1:8546</text>
+<text x="560" y="390" font-size="11.5" fill="#5d6a8c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"></text>
+<text x="720" y="390" font-size="12.5" fill="#fb7185" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">only http and https</text>
+</g>
+</svg>

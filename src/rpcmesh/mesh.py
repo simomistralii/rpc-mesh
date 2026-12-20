@@ -3,12 +3,13 @@
 :class:`Mesh` holds one :class:`~rpcmesh.health.NodeHealth` per node and uses
 it three ways:
 
-``call``
-    a read, answered by the first healthy node in strategy order. A node that
-    is down, cooling off, on the wrong chain, quarantined or more than
-    ``max_lag`` behind is skipped; a node that fails is recorded and the next
-    one is tried. An error that would be the same on any node (invalid
-    params, a revert) is returned at once instead of being asked of them all.
+``call`` and ``batch``
+    a read (or several, answered together by one node), answered by the first
+    healthy node in strategy order. A node that is down, cooling off, on the
+    wrong chain, quarantined or more than ``max_lag`` behind is skipped; a
+    node that fails is recorded and the next one is tried. An error that would
+    be the same on any node (invalid params, a revert) is returned at once
+    instead of being asked of them all.
 
 ``quorum``
     the same read-only question asked of every trusted, in-sync node in
@@ -488,6 +489,50 @@ class Mesh:
         if answered_with is not None:
             # Something answered, and said no: that is the call's result.
             raise answered_with
+        reason = "" if order else "no node is healthy"
+        raise AllEndpointsFailed(self.chain.key, [a.as_dict() for a in attempts], reason=reason)
+
+    def batch(self, calls: Sequence[tuple[str, Sequence[Any]]]) -> list[Any]:
+        """Several reads in one request, all answered by the same node.
+
+        One node answers the whole batch so the rows are consistent with each
+        other (the same tip, the same view). If that node fails the batch moves
+        to the next; an error inside the batch is raised as the call's result.
+        """
+        if not calls:
+            return []
+        for method, _ in calls:
+            check_read_method(method)
+        payload = [
+            {"jsonrpc": "2.0", "id": i, "method": method, "params": list(params)}
+            for i, (method, params) in enumerate(calls)
+        ]
+        order, skipped = self.plan()
+        attempts: list[Attempt] = list(skipped)
+        for node in order:
+            started = self._clock()
+            try:
+                raw = self.transports[node.index].post(payload)
+                if not isinstance(raw, list):
+                    raise TransportError(f"{node.label} did not answer the batch as a list")
+                by_id = {item.get("id"): item for item in raw if isinstance(item, dict)}
+                missing = [i for i in range(len(calls)) if i not in by_id]
+                if missing:
+                    raise TransportError(
+                        f"{node.label} left {len(missing)} request(s) of the batch unanswered"
+                    )
+            except TransportError as exc:
+                with self._lock:
+                    node.record_failure(str(exc), self._clock(), self.failure_threshold)
+                attempts.append(Attempt(node.label, False, (self._clock() - started) * 1000, str(exc)))
+                continue
+            ms = (self._clock() - started) * 1000
+            with self._lock:
+                node.record_success(ms)
+            attempts.append(Attempt(node.label, True, ms))
+            self._finish(attempts, node.label)
+            return [unpack(by_id[i], method) for i, (method, _) in enumerate(calls)]
+        self._finish(attempts, None)
         reason = "" if order else "no node is healthy"
         raise AllEndpointsFailed(self.chain.key, [a.as_dict() for a in attempts], reason=reason)
 

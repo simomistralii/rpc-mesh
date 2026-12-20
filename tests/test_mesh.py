@@ -535,3 +535,49 @@ def test_node_health_as_dict_and_repr() -> None:
     data = node.as_dict(12.0, 5.0, 60.0, 5)
     assert data["state"] == "down" and data["retry_in_s"] == 3.0 and data["last_error"] == "boom"
     assert "anvil" in repr(Mesh("anvil", evm("honest")))
+
+
+# -- batch -----------------------------------------------------------------------
+def test_batch_is_answered_by_one_node_and_fails_over_as_a_whole() -> None:
+    nodes = evm("garbage", "honest", "honest")
+
+    class DropsBatches(FailsOn):
+        def post(self, payload: Any) -> Any:
+            if isinstance(payload, list):
+                raise TransportError(f"{self.endpoint.label}: connection reset by peer")
+            return self.inner.answer(payload)
+
+    # garbage never verifies, so it is skipped; the first verified node drops batches.
+    mesh = Mesh("anvil", [nodes[0], DropsBatches("x", nodes[1]), nodes[2]], strategy="priority")
+    results = mesh.batch([("eth_blockNumber", []), ("eth_getBalance", [ADDR, "0x5"])])
+    assert results[0] == hex(1000) and results[1].startswith("0x")
+    assert mesh.answered_by == "honest-2"
+    assert mesh.batch([]) == []
+
+
+def test_batch_refuses_writes_and_raises_item_errors() -> None:
+    mesh = Mesh("anvil", evm("honest"))
+    with pytest.raises(PolicyError):
+        mesh.batch([("eth_sendRawTransaction", ["0x00"])])
+    with pytest.raises(RpcError, match="execution reverted"):
+        mesh.batch([("eth_chainId", []), ("eth_call", [{"data": "0xdeadbeef"}])])
+
+
+class Partial:
+    def __init__(self, inner: FakeNode, answer: Any) -> None:
+        self.inner, self.endpoint, self._answer = inner, inner.endpoint, answer
+
+    def post(self, payload: Any) -> Any:
+        if isinstance(payload, list):
+            return self._answer
+        return self.inner.answer(payload)
+
+
+@pytest.mark.parametrize("bad", [{"not": "a list"}, [{"id": 0, "result": "0x1"}]])
+def test_batch_answers_that_are_not_whole_move_on(bad: Any) -> None:
+    nodes = evm("honest", "honest")
+    mesh = Mesh("anvil", [Partial(nodes[0], bad), nodes[1]], strategy="priority")
+    assert mesh.batch([("eth_chainId", []), ("eth_blockNumber", [])]) == [hex(31337), hex(1000)]
+    assert mesh.provenance()["attempts"][0]["ok"] is False
+    with pytest.raises(AllEndpointsFailed):
+        Mesh("anvil", [Partial(nodes[0], bad)]).batch([("eth_chainId", []), ("eth_blockNumber", [])])

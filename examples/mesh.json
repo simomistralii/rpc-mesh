@@ -1,0 +1,22 @@
+{
+  "chains": {
+    "ethereum": {
+      "endpoints": ["http://127.0.0.1:8545", "http://127.0.0.1:8546", "http://192.168.1.20:8545"],
+      "allow_nonlocal": true,
+      "strategy": "fastest",
+      "max_lag": 5
+    },
+    "bitcoin": {
+      "endpoints": ["http://127.0.0.1:8332"],
+      "cookie_file": "~/.bitcoin/.cookie"
+    },
+    "solana": {
+      "endpoints": ["http://127.0.0.1:8899", "http://127.0.0.1:9899"],
+      "strategy": "round_robin"
+    },
+    "anvil": {
+      "endpoints": ["http://127.0.0.1:8545"],
+      "max_lag": 0
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Quorum: block pinning turns false disagreement into agreement, and a liar is outvoted">
+<title>Quorum: block pinning turns false disagreement into agreement, and a liar is outvoted</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a14"/><stop offset="1" stop-color="#0e1730"/></linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#15213b" stroke-width="1"/></pattern>
+<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+@keyframes dash{to{stroke-dashoffset:-56}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes ring{0%{r:6;opacity:.9}100%{r:17;opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.wire{stroke-dasharray:8 20;animation:dash 1.8s linear infinite}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+.ring{animation:ring 2.2s ease-out infinite}
+.rise{opacity:0;animation:rise .6s ease-out forwards}
+.blink{animation:blink 1.4s steps(2) infinite}
+@media (prefers-reduced-motion: reduce){.wire,.pulse,.ring,.blink{animation:none}.rise{animation:none;opacity:1}}
+</style>
+<rect width="1200" height="330" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="330" rx="18" fill="url(#grid)" opacity=".55"/>
+<text x="48" y="52" font-size="11" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">QUORUM · Mesh.quorum()</text>
+<rect x="48" y="72" width="530" height="226" rx="14" fill="#0b1328" stroke="#fb7185" stroke-opacity=".5"/>
+<text x="68" y="102" font-size="16" fill="#eef2ff" font-weight="700" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Three honest nodes, 0–2 blocks apart</text>
+<text x="68" y="124" font-size="12" fill="#97a3c2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">eth_getBalance(addr, &quot;latest&quot;), pin=False</text>
+<g class="rise" style="animation-delay:0.2s">
+<rect x="68" y="148" width="40" height="22" rx="6" fill="#fbbf24" fill-opacity=".85"/>
+<text x="118" y="164" font-size="12" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">answer 0386528b  ←  node-a</text>
+</g>
+<g class="rise" style="animation-delay:0.5s">
+<rect x="68" y="182" width="40" height="22" rx="6" fill="#fbbf24" fill-opacity=".85"/>
+<text x="118" y="198" font-size="12" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">answer e0ded420  ←  node-b</text>
+</g>
+<g class="rise" style="animation-delay:0.8s">
+<rect x="68" y="216" width="40" height="22" rx="6" fill="#fbbf24" fill-opacity=".85"/>
+<text x="118" y="232" font-size="12" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">answer 3e91b3a9  ←  node-c</text>
+</g>
+<text x="68" y="284" font-size="13" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600">no majority: 3 different answers</text>
+<rect x="622" y="72" width="530" height="226" rx="14" fill="#0b1328" stroke="#34d399" stroke-opacity=".5"/>
+<text x="642" y="102" font-size="16" fill="#eef2ff" font-weight="700" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Same nodes, pinned to one block</text>
+<text x="642" y="124" font-size="12" fill="#97a3c2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">&quot;latest&quot; → 0x3e6 (lowest tip)</text>
+<g class="rise" style="animation-delay:0.0s">
+<rect x="642" y="148" width="120" height="22" rx="6" fill="#34d399" fill-opacity=".85"/>
+<text x="772" y="164" font-size="12" fill="#eef2ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">answer 3e91b3a9  ←  node-a, node-b, node-c</text>
+</g>
+<text x="642" y="284" font-size="13" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600">3/3 agree at block 998</text>
+<text x="48" y="318" font-size="12" fill="#5d6a8c" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">With a liar among 3 honest nodes: 3/4 agree, node-c outvoted; quarantined after 2 disagreements in a row.</text>
+</svg>
