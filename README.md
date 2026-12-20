@@ -52,10 +52,10 @@ refused hosts is enforced in code before a socket opens.
 
 ## Quick start
 
-rpc-mesh is on PyPI:
+rpc-mesh is not on PyPI. Install it from this repository:
 
 ```console
-$ pip install rpc-mesh
+$ pip install git+https://github.com/simomistralii/rpc-mesh
 $ rpc-mesh --version
 rpc-mesh 0.1.0
 ```
