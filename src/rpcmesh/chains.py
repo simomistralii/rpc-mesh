@@ -111,6 +111,10 @@ class ChainInfo:
     genesis_hash: str | None = None
     aliases: tuple[str, ...] = ()
     checks: tuple[IdentityCheck, ...] = field(default=())
+    #: The block the genesis hash belongs to (EVM chains that start above 0).
+    genesis_number: int = 0
+    #: Bitcoin Core's own name for the network (``getblockchaininfo().chain``).
+    chain_name: str | None = None
 
     def __post_init__(self) -> None:
         if self.family not in FAMILIES:
@@ -128,9 +132,12 @@ class ChainInfo:
         if self.family == "evm" and self.chain_id is not None:
             derived.append(IdentityCheck("eth_chainId", (), self.chain_id))
         if self.family == "evm" and self.genesis_hash:
-            derived.append(IdentityCheck("eth_getBlockByNumber", ("0x0", False), self.genesis_hash, "hash"))
+            block = (hex(self.genesis_number), False)
+            derived.append(IdentityCheck("eth_getBlockByNumber", block, self.genesis_hash, "hash"))
         if self.family == "bitcoin" and self.genesis_hash:
-            derived.append(IdentityCheck("getblockhash", (0,), self.genesis_hash))
+            derived.append(IdentityCheck("getblockhash", (self.genesis_number,), self.genesis_hash))
+        if self.family == "bitcoin" and self.chain_name:
+            derived.append(IdentityCheck("getblockchaininfo", (), self.chain_name, "chain"))
         if self.family == "solana" and self.genesis_hash:
             derived.append(IdentityCheck("getGenesisHash", (), self.genesis_hash))
         return tuple(derived)
@@ -220,18 +227,23 @@ def builtin_chains() -> list[ChainInfo]:
         _evm("avalanche-fuji", "Avalanche Fuji", 43113, "testnet", "fuji"),
         _evm("anvil", "Local devnet (anvil, hardhat)", 31337, "devnet", "hardhat"),
     ]
+    # The last field is what Bitcoin Core (or its fork) reports as getblockchaininfo().chain.
     btc_names = {
-        "bitcoin": ("Bitcoin", "mainnet", ("btc",)),
-        "bitcoin-testnet3": ("Bitcoin testnet3", "testnet", ("btc-testnet3",)),
-        "bitcoin-testnet4": ("Bitcoin testnet4", "testnet", ("btc-testnet4",)),
-        "bitcoin-signet": ("Bitcoin signet", "signet", ("btc-signet", "signet")),
-        "bitcoin-regtest": ("Bitcoin regtest", "regtest", ("btc-regtest", "regtest")),
-        "litecoin": ("Litecoin", "mainnet", ("ltc",)),
-        "dogecoin": ("Dogecoin", "mainnet", ("doge",)),
+        "bitcoin": ("Bitcoin", "mainnet", ("btc",), "main"),
+        "bitcoin-testnet3": ("Bitcoin testnet3", "testnet", ("btc-testnet3",), "test"),
+        "bitcoin-testnet4": ("Bitcoin testnet4", "testnet", ("btc-testnet4",), "testnet4"),
+        "bitcoin-signet": ("Bitcoin signet", "signet", ("btc-signet", "signet"), "signet"),
+        "bitcoin-regtest": ("Bitcoin regtest", "regtest", ("btc-regtest", "regtest"), "regtest"),
+        "litecoin": ("Litecoin", "mainnet", ("ltc",), "main"),
+        "dogecoin": ("Dogecoin", "mainnet", ("doge",), "main"),
     }
     for key, genesis in BITCOIN_GENESIS.items():
-        name, network, aliases = btc_names[key]
-        chains.append(ChainInfo(key, "bitcoin", name, network, genesis_hash=genesis, aliases=aliases))
+        name, network, aliases, chain_name = btc_names[key]
+        chains.append(
+            ChainInfo(
+                key, "bitcoin", name, network, genesis_hash=genesis, aliases=aliases, chain_name=chain_name
+            )
+        )
     sol_names = {
         "solana": ("Solana mainnet-beta", "mainnet", ("sol", "solana-mainnet")),
         "solana-devnet": ("Solana devnet", "devnet", ("sol-devnet",)),
@@ -272,6 +284,16 @@ def chain_from(obj: Any) -> ChainInfo:
         if chain_id is None:
             raise ConfigError(f"registry entry {key!r}: chain_id is not a number")
     genesis = _field(obj, "genesis_hash")
+    genesis_number: Any = 0
+    nested = _field(obj, "genesis")  # registry-lab: {"number": n, "hash": h}
+    if nested is not None:
+        if genesis is None:
+            genesis = _field(nested, "hash")
+        genesis_number = _field(nested, "number") or 0
+        if isinstance(genesis_number, bool) or not isinstance(genesis_number, int) or genesis_number < 0:
+            raise ConfigError(f"registry entry {key!r}: genesis.number must be a block number")
+    bitcoin = _field(obj, "bitcoin")  # registry-lab: {"chain_name": "main", ...}
+    chain_name = _field(bitcoin, "chain_name") if bitcoin is not None else _field(obj, "chain_name")
     raw_checks = _field(obj, "identity_checks")
     if callable(raw_checks):
         raw_checks = raw_checks()
@@ -293,6 +315,8 @@ def chain_from(obj: Any) -> ChainInfo:
         genesis_hash=genesis if isinstance(genesis, str) else None,
         aliases=tuple(str(a) for a in aliases if isinstance(a, str)),
         checks=checks,
+        genesis_number=genesis_number,
+        chain_name=chain_name if isinstance(chain_name, str) and chain_name else None,
     )
 
 
@@ -356,11 +380,20 @@ def from_registrylab(*overlays: Any, strict: bool | None = None) -> Registry:
     return from_registry(registrylab.load(*overlays, strict=strict))
 
 
-def load_bundle(path: str | Path) -> StaticRegistry:
-    """A registry from a JSON file: ``{"chains": [...]}`` or a bare list.
+#: The bundle ``registry-lab export`` writes. Its chains carry ``genesis``
+#: (``number``, ``hash``) and, on Bitcoin-family chains, ``bitcoin.chain_name``;
+#: both become identity checks, the same ones registry-lab's own
+#: ``identity_checks()`` returns. Its tokens, ABIs and sources are ignored.
+BUNDLE_FORMAT = "registry-lab/1"
 
-    This is the shape a registry export is expected to take; extra fields in
-    each entry are ignored.
+
+def load_bundle(path: str | Path) -> StaticRegistry:
+    """A registry from a JSON file.
+
+    Takes a ``registry-lab export`` bundle (``"format": "registry-lab/1"``),
+    or ``{"chains": [...]}``, ``{"chains": {key: {...}}}`` or a bare list.
+    Extra fields in each entry are ignored; a bundle that names another format
+    is refused rather than half-read.
     """
     file = Path(path)
     try:
@@ -369,6 +402,13 @@ def load_bundle(path: str | Path) -> StaticRegistry:
         raise ConfigError(f"cannot read chain bundle {file}: {exc}") from None
     except ValueError as exc:
         raise ConfigError(f"chain bundle {file} is not JSON: {exc}") from None
+    if isinstance(data, Mapping) and "format" in data:
+        fmt = data["format"]
+        if fmt != BUNDLE_FORMAT:
+            raise ConfigError(
+                f"chain bundle {file} is in format {fmt!r}; rpc-mesh reads {BUNDLE_FORMAT!r} "
+                "(registry-lab export) or a plain list of chains"
+            )
     entries = data.get("chains") if isinstance(data, Mapping) else data
     if isinstance(entries, Mapping):
         entries = [{"key": k, **v} if isinstance(v, Mapping) else v for k, v in entries.items()]

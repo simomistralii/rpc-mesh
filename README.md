@@ -48,7 +48,7 @@ refused hosts is enforced in code before a socket opens.
 | **Chains** | Bitcoin family, EVM, Solana: 24 built in, more from a registry file or [registry-lab](https://github.com/simomistralii/registry-lab) |
 | **Gives you** | a Python API, a CLI where every command takes `--json`, and a local JSON-RPC endpoint per chain |
 | **Depends on** | nothing at runtime: the standard library only |
-| **Tested by** | 262 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
+| **Tested by** | 270 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
 
 ## Quick start
 
@@ -250,9 +250,18 @@ are recomputed from their published block headers by a test.
 
 Add your own in the config (`"chain": {"family": "evm", "chain_id": 1337}`),
 from a bundle file (`"registry": "chains.json"`), or from any object with a
-`chain(key)` method. That last one is how
-[registry-lab](https://github.com/simomistralii/registry-lab) plugs in, without
-rpc-mesh importing it:
+`chain(key)` method. A bundle can be the file `registry-lab export` writes
+(format `registry-lab/1`): each chain's genesis hash, genesis block and Bitcoin
+network name become the same identity checks registry-lab itself runs.
+
+```console
+$ registry-lab export --out chains.json
+$ rpc-mesh chains --registry chains.json
+```
+
+The object route is how
+[registry-lab](https://github.com/simomistralii/registry-lab) plugs in from
+Python, without rpc-mesh importing it:
 
 ```python
 from rpcmesh.chains import from_registry

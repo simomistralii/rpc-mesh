@@ -1,0 +1,331 @@
+{
+ "format": "registry-lab/1",
+ "version": "0.1.0",
+ "chains": [
+  {
+   "key": "bitcoin",
+   "name": "Bitcoin",
+   "family": "bitcoin",
+   "network": "mainnet",
+   "parent": null,
+   "aliases": [
+    "btc"
+   ],
+   "caip2": "bip122:000000000019d6689c085ae165831e93",
+   "chain_id": null,
+   "genesis": {
+    "number": 0,
+    "hash": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
+   },
+   "native": {
+    "symbol": "BTC",
+    "name": "Bitcoin",
+    "decimals": 8,
+    "base_unit": "satoshi"
+   },
+   "slip44": 0,
+   "rpc": [
+    {
+     "url": "http://127.0.0.1:8332",
+     "kind": "local",
+     "label": "Bitcoin Core on this machine"
+    }
+   ],
+   "bitcoin": {
+    "chain_name": "main",
+    "p2pkh": 0,
+    "p2sh": 5,
+    "p2sh2": null,
+    "wif": 128,
+    "xpub": "0488b21e",
+    "xprv": "0488ade4",
+    "bech32_hrp": "bc",
+    "rpc_port": 8332,
+    "genesis_header": {
+     "version": 1,
+     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "merkle_root": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+     "time": 1231006505,
+     "bits": 486604799,
+     "nonce": 2083236893
+    }
+   },
+   "notes": [
+    "The node itself does not ship with a public RPC endpoint; this entry points at your own Bitcoin Core."
+   ],
+   "unverified": [],
+   "provenance": {
+    "genesis.hash": [
+     {
+      "source": "bitcoin-chainparams",
+      "quote": "assert(consensus.hashGenesisBlock == uint256{\"000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f\"});"
+     }
+    ]
+   }
+  },
+  {
+   "key": "ethereum",
+   "name": "Ethereum",
+   "family": "evm",
+   "network": "mainnet",
+   "parent": null,
+   "aliases": [
+    "eth"
+   ],
+   "caip2": "eip155:1",
+   "chain_id": 1,
+   "genesis": {
+    "number": 0,
+    "hash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3"
+   },
+   "native": {
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "base_unit": "wei"
+   },
+   "slip44": 60,
+   "rpc": [
+    {
+     "url": "https://ethereum-rpc.publicnode.com",
+     "kind": "public",
+     "label": "publicnode"
+    },
+    {
+     "url": "https://cloudflare-eth.com",
+     "kind": "public",
+     "label": "Cloudflare"
+    },
+    {
+     "url": "http://127.0.0.1:8545",
+     "kind": "local",
+     "label": "your own node (go-ethereum's default HTTP port)"
+    }
+   ],
+   "bitcoin": null,
+   "notes": [
+    "Ethereum Classic starts from the same genesis block, so the genesis hash alone does not tell the two apart; the chain ID (1 here, 61 there) does. Foundry checks block 1920000 for the same reason."
+   ],
+   "unverified": [],
+   "provenance": {
+    "chain_id": [
+     {
+      "source": "chainlist-1",
+      "quote": "\"chainId\": 1,"
+     }
+    ]
+   }
+  },
+  {
+   "key": "polygon",
+   "name": "Polygon PoS",
+   "family": "evm",
+   "network": "mainnet",
+   "parent": null,
+   "aliases": [
+    "matic",
+    "pol",
+    "polygon-pos"
+   ],
+   "caip2": "eip155:137",
+   "chain_id": 137,
+   "genesis": {
+    "number": 0,
+    "hash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b"
+   },
+   "native": {
+    "symbol": "POL",
+    "name": "POL",
+    "decimals": 18,
+    "base_unit": "wei"
+   },
+   "slip44": 966,
+   "rpc": [
+    {
+     "url": "https://polygon-bor-rpc.publicnode.com",
+     "kind": "public",
+     "label": "publicnode"
+    },
+    {
+     "url": "https://polygon.drpc.org",
+     "kind": "public",
+     "label": "dRPC"
+    }
+   ],
+   "bitcoin": null,
+   "notes": [
+    "The native token was renamed from MATIC to POL; SLIP-44 still lists coin type 966 as MATIC."
+   ],
+   "unverified": [],
+   "provenance": {
+    "chain_id": [
+     {
+      "source": "chainlist-137",
+      "quote": "\"chainId\": 137,"
+     }
+    ]
+   }
+  },
+  {
+   "key": "bitcoin-regtest",
+   "name": "Bitcoin regtest",
+   "family": "bitcoin",
+   "network": "devnet",
+   "parent": "bitcoin",
+   "aliases": [
+    "regtest"
+   ],
+   "caip2": "bip122:0f9188f13cb7b2c71f2a335e3a4fc328",
+   "chain_id": null,
+   "genesis": {
+    "number": 0,
+    "hash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
+   },
+   "native": {
+    "symbol": "BTC",
+    "name": "Bitcoin (test coins)",
+    "decimals": 8,
+    "base_unit": "satoshi"
+   },
+   "slip44": 1,
+   "rpc": [
+    {
+     "url": "http://127.0.0.1:18443",
+     "kind": "local",
+     "label": "Bitcoin Core on this machine"
+    }
+   ],
+   "bitcoin": {
+    "chain_name": "regtest",
+    "p2pkh": 111,
+    "p2sh": 196,
+    "p2sh2": null,
+    "wif": 239,
+    "xpub": "043587cf",
+    "xprv": "04358394",
+    "bech32_hrp": "bcrt",
+    "rpc_port": 18443,
+    "genesis_header": {
+     "version": 1,
+     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "merkle_root": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+     "time": 1296688602,
+     "bits": 545259519,
+     "nonce": 2
+    }
+   },
+   "notes": [
+    "Every regtest node starts from this same genesis, so the hash identifies the software, not a network."
+   ],
+   "unverified": [
+    {
+     "field": "native.symbol",
+     "why": "test coins use the mainnet unit name; no source gives them a symbol of their own"
+    }
+   ],
+   "provenance": {
+    "genesis.hash": [
+     {
+      "source": "bitcoin-chainparams",
+      "quote": "assert(consensus.hashGenesisBlock == uint256{\"0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206\"});"
+     }
+    ]
+   }
+  },
+  {
+   "key": "arbitrum-sepolia",
+   "name": "Arbitrum Sepolia",
+   "family": "evm",
+   "network": "testnet",
+   "parent": "arbitrum",
+   "aliases": [
+    "arbitrum-testnet"
+   ],
+   "caip2": "eip155:421614",
+   "chain_id": 421614,
+   "genesis": null,
+   "native": {
+    "symbol": "ETH",
+    "name": "Ether",
+    "decimals": 18,
+    "base_unit": "wei"
+   },
+   "slip44": 60,
+   "rpc": [
+    {
+     "url": "http://127.0.0.1:8552",
+     "kind": "local",
+     "label": "Arbitrum Sepolia on this machine"
+    }
+   ],
+   "bitcoin": null,
+   "notes": [
+    "The L2 has no genesis of its own that a node reports: block 0 is the parent chain's, so identity is the chain ID alone."
+   ],
+   "unverified": [
+    {
+     "field": "genesis.hash",
+     "why": "no node for this chain was reachable from the machine that pinned it, so its block 0 hash is not recorded"
+    }
+   ],
+   "provenance": {
+    "chain_id": [
+     {
+      "source": "chainlist-421614",
+      "quote": "\"chainId\": 421614,"
+     }
+    ]
+   }
+  },
+  {
+   "key": "solana-devnet",
+   "name": "Solana devnet",
+   "family": "solana",
+   "network": "testnet",
+   "parent": "solana",
+   "aliases": [
+    "sol-devnet",
+    "devnet"
+   ],
+   "caip2": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+   "chain_id": null,
+   "genesis": {
+    "number": 0,
+    "hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+   },
+   "native": {
+    "symbol": "SOL",
+    "name": "Solana (test)",
+    "decimals": 9,
+    "base_unit": "lamport"
+   },
+   "slip44": 1,
+   "rpc": [
+    {
+     "url": "https://api.devnet.solana.com",
+     "kind": "public",
+     "label": "Solana Foundation"
+    },
+    {
+     "url": "http://localhost:8899",
+     "kind": "local",
+     "label": "solana-test-validator or your own node"
+    }
+   ],
+   "bitcoin": null,
+   "notes": [],
+   "unverified": [],
+   "provenance": {
+    "genesis.hash": [
+     {
+      "source": "solana-cluster-type",
+      "quote": "Hash::from_str(\"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG\")"
+     }
+    ]
+   }
+  }
+ ],
+ "tokens": {},
+ "abis": {},
+ "sources": {}
+}
