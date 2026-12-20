@@ -48,7 +48,7 @@ refused hosts is enforced in code before a socket opens.
 | **Chains** | Bitcoin family, EVM, Solana: 24 built in, more from a registry file or [registry-lab](https://github.com/simomistralii/registry-lab) |
 | **Gives you** | a Python API, a CLI where every command takes `--json`, and a local JSON-RPC endpoint per chain |
 | **Depends on** | nothing at runtime: the standard library only |
-| **Tested by** | 260 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
+| **Tested by** | 262 tests against fake nodes that misbehave on purpose, with every socket outside 127.0.0.1 blocked |
 
 ## Quick start
 

@@ -333,6 +333,29 @@ def from_registry(source: Any) -> Registry:
     return _ForeignRegistry(source)
 
 
+def from_registrylab(*overlays: Any, strict: bool | None = None) -> Registry:
+    """registry-lab's checked data, as this library's registry.
+
+    registry-lab is where a chain's identity is a cited fact, and this is the
+    bridge to it: no chain list is copied here, so a chain added there is known
+    here without a second edit. It is an optional dependency, imported only when
+    this is called, so rpc-mesh keeps working without it.
+
+    ``overlays`` and ``strict`` are passed straight to ``registrylab.load``, which
+    is how registry-lab documents a chain nothing upstream can cite (a devnet
+    you just started).
+    """
+    import importlib
+
+    try:
+        registrylab = importlib.import_module("registrylab")
+    except ImportError:
+        raise ConfigError(
+            "registry-lab is not installed; install it or pass a registry to Mesh yourself"
+        ) from None
+    return from_registry(registrylab.load(*overlays, strict=strict))
+
+
 def load_bundle(path: str | Path) -> StaticRegistry:
     """A registry from a JSON file: ``{"chains": [...]}`` or a bare list.
 
