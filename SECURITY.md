@@ -3,8 +3,8 @@
 ## Reporting
 
 Please use GitHub's private vulnerability reporting on this repository
-(Security → Report a vulnerability). If that button is not shown, email
-**iamsimoka@gmail.com** with the subject `[security] rpc-mesh`. Do not open a
+(Security → Report a vulnerability). That button is the only reporting channel: there is no
+security email address. Do not open a
 public issue for a vulnerability. The
 [shared security policy](https://github.com/simomistralii/.github/blob/main/SECURITY.md) says what happens next.
 

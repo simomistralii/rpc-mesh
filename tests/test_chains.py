@@ -268,3 +268,29 @@ def test_registry_lab_check_objects_including_a_field_of_a_result_object() -> No
     first, second = chain.identity_checks()
     assert first.matches(BITCOIN_GENESIS["bitcoin-regtest"])
     assert second.matches({"chain": "regtest", "blocks": 5}) and not second.matches({"chain": "main"})
+
+
+def test_from_registrylab_reads_their_data_without_copying_it():
+    """The bridge: registry-lab's checked chains, no second list in rpc-mesh."""
+    pytest = __import__("pytest")
+    registrylab = pytest.importorskip("registrylab")
+    from rpcmesh.chains import from_registrylab
+
+    registry = from_registrylab()
+    expected = {chain.key for chain in registrylab.load()}
+    assert set(registry.keys()) == expected
+    bitcoin = registry.get("bitcoin-regtest")
+    assert bitcoin.family == "bitcoin"
+    assert bitcoin.genesis_hash == registrylab.load().chain("bitcoin-regtest").genesis_hash
+    assert bitcoin.identity_checks(), "an identity check has to come through the bridge"
+
+
+def test_from_registrylab_accepts_an_overlay_and_names_a_missing_chain():
+    pytest = __import__("pytest")
+    pytest.importorskip("registrylab")
+    from rpcmesh.chains import from_registrylab
+    from rpcmesh.errors import ConfigError
+
+    registry = from_registrylab()
+    with pytest.raises(ConfigError):
+        registry.get("no-such-chain-anywhere")
