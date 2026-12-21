@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 (2026-12-21)
+
+`rpc-mesh --version` reports the installed version again: 0.1.1 shipped the
+0.1.0 string in `__version__`. No other change.
+
+## 0.1.1 (2026-12-21)
+
+Documentation only. 0.1.0 was built while the README still said the package was
+not on PyPI, so its PyPI page described an install from git. No code changed.
+
 ## Unreleased
 
 * Reads the bundle `registry-lab export` writes (format `registry-lab/1`): genesis

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rpc-mesh"
-version = "0.1.0"
+version = "0.1.2"
 description = "Fallback, quorum, health checks and rotation over blockchain nodes you run yourself. No hosted RPC, no explorers."
 readme = "README.md"
 requires-python = ">=3.10"
