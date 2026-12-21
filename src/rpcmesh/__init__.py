@@ -18,7 +18,7 @@ providers and explorers are refused, and anything off this machine needs
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"
 
 from rpcmesh.chains import ChainInfo, IdentityCheck, StaticRegistry, builtin_registry
 from rpcmesh.errors import (
